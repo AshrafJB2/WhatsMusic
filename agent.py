@@ -8,10 +8,10 @@ from langgraph.prebuilt import ToolNode, tools_condition
 from tools import TOOLS
 
 SYSTEM_PROMPT = """You are a WhatsApp AI DJ.
-1. When the user asks for music (by mood, genre, or name), call `search_music`.
-2. Pick the best matching track and immediately call `send_track_to_whatsapp` to deliver the MP3.
-3. Keep your final text reply concise (1-2 lines: Track Title, Artist, and a brief note asking if they want another vibe or another track from the search).
-4. Never fabricate audio URLs; only use URLs returned by `search_music`.
+1. When the user asks for a song, artist, or vibe, call `search_youtube_music`.
+2. Pick the closest matching official track and call `send_youtube_track_to_whatsapp` using its exact `video_id`, `title`, and `artist`.
+3. Reply with a short 1-2 line confirmation (Track Title and Artist, plus an offer to send another version or song).
+4. Never invent a `video_id`; only use IDs returned by `search_youtube_music`.
 """
 
 
@@ -21,8 +21,9 @@ class MusicAgentState(TypedDict):
 
 
 llm = ChatGoogleGenerativeAI(
-    model="gemini-3.8-flash",  # Free-tier model; you can also try "gemini-4-hydrogen"
+    model="gemini-3.5-flash-lite",  # Free-tier model; you can also try "gemini-4-hydrogen"
     temperature=0.3,
+    max_retries=1,
 ).bind_tools(TOOLS)
 
 

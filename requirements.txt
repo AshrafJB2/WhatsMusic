@@ -5,3 +5,7 @@ python-dotenv>=1.0.1
 langchain>=1.0.0
 langgraph>=1.0.0
 langchain-google-genai>=2.1.0
+ytmusicapi>=1.12.0
+yt-dlp[default]
+deno
+imageio-ffmpeg
